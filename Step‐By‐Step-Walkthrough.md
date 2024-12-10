@@ -1,4 +1,4 @@
-# Getting Started with Webhooks in Rainmeter
+# Getting Started with Rainmeter Webhooks Monitor
 
 ## What is a Webhook? (The Simple Version)
 A webhook is just a way for one program to send information to another program using a URL. Think of it like this:
