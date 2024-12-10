@@ -1,6 +1,6 @@
 # Context: What is a Webhook? (The Simple Version)
 
-A webhook is just a way for one program to send information to another program using a URL. Think of it like this:
+A webhook is just a way for one program to send "one-way" information to another program using a URL. Think of it like this:
 
 When Program A wants to tell Program B something, it sends a message to a specific URL, like:
 ```
