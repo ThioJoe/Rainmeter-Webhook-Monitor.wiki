@@ -9,7 +9,7 @@ http://127.0.0.1:9999/rainmeter?temperature=75&humidity=65
 ```
 
 `127.0.0.1` is a special IP address that points back into the current computer, and then the port is like a specific slot or lane to send the message to. 
-The parts before the equals sign are called "parameters" - they're the actual information being sent (temperature is 75, humidity is 65). The part to the right of an equals sign is that parameter's "value".
+The parts before each equals `=` sign are called "parameters" - they're the actual information being sent (`temperature` is 75, `humidity` is 65). The part to the right of an equals sign is that parameter's "value".
 
 In this case, Program A is sending a message that will be received by any program on the current computer that happens to be listening for http requests on port 9999. Assuming Program B supports receiving webhooks and is configured to listen on Port 9999, it will receive Program A's message.
 
@@ -54,7 +54,7 @@ POST 127.0.0.1:9999/rainmeter?ct=6500&bri=1.000000&unitfade=1.000000&huect=4101
         huect: 4101
 ```
 
-Now you know the parameter names! In this example from F.lux, `ct` is the color temperature value we want to show in Rainmeter.
+Now you know the parameter names! In this example from F.lux, let's say `ct` (color temperature) is the value we want to show in Rainmeter. See the example below how to use it.
 
 ## Real Life Example (Using F.lux, a program that changes the color temperature of the screen at night)
 
