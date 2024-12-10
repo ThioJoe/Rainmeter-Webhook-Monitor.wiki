@@ -12,6 +12,8 @@ The parts before each equals `=` sign are called "parameters" - they're the actu
 
 In this case, Program A is sending a message that will be received by any program on the current computer that happens to be listening for http requests on port 9999. Assuming Program B supports receiving webhooks and is configured to listen on Port 9999, it will receive Program A's message.
 
+Unlike other technologies such as "websockets", webhooks don't require a handshake or two-way communication between the apps, they're more of a broadcast.
+
 # Walkthrough
 
 ## 1. Configure the program sending the webhooks
