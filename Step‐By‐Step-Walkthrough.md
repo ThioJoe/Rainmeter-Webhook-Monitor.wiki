@@ -13,6 +13,23 @@ The parts before the equals sign are called "parameters" - they're the actual in
 
 In this case, Program A is sending a message that will be received by any program on the current computer that happens to be listening for http requests on port 9999. Assuming Program B supports receiving webhooks and is configured to listen on Port 9999, it will receive Program A's message.
 
+## Configure the program sending the webhooks
+
+Most programs that support webhooks will need these basic settings:
+- **URL**: `http://127.0.0.1:9999/rainmeter` (Or whatever port you configured. Using `127.0.0.1` assumes the program is running on the same computer)
+- **Method**: Usually POST (but some programs might not ask for this)
+- **Format**: Usually doesn't matter since we're just looking for parameters in the URL
+
+The default port for Rainmeter Webhook Monitor was arbitrarily chosen as 9999, but you can change this in `appsettings.json` if needed.
+
+You might find the webhook settings under different names like:
+- Webhooks
+- Integrations
+- HTTP Post URL
+- Web Request
+- Notifications
+- External Services
+
 ## Finding the Parameters You Need
 
 The easiest way to see what parameters a program is sending is to use the debug mode:
@@ -93,10 +110,26 @@ Now you know the parameter names! In this example from F.lux, `ct` is the color 
 
 That's it! When F.lux changes your screen temperature, your Rainmeter skin will update automatically.
 
-## Finding Programs That Use Webhooks
-- Check the program's settings for "webhook" or "integration" options
-- Look in the program's documentation
-- Popular services like IFTTT, Home Assistant, and many others support webhooks
+-----------
 
-## Need Help?
-If something's not working, enable debug mode and check the log file - it will show you exactly what information is being received!
+# Troubleshooting
+
+### If Nothing Shows Up in the Debug Log
+If you don't see any entries at all in the debug log when you expect a webhook message, either:
+- The program isn't actually sending the webhook message, or
+- The message is being sent to the wrong port
+  
+Remember: The debug log shows ALL messages received on the configured port, even if they don't match your URL path. So if you're not seeing anything, the message isn't reaching the monitor at all.
+
+### If Messages Show Up But Nothing Happens
+If you see messages in the debug log but your Rainmeter skin isn't updating:
+1. Check if the URL path matches:
+   - Look at the "Path" line in the debug log
+   - It should show "Matches path in config: /rainmeter" (or whatever you configured)
+   - If it doesn't match, adjust either the sending program or your config
+2. Verify the parameter name:
+   - Make sure `WebhookParameterToUseAsValue` in your config exactly matches the parameter name in the debug log
+   - Parameter names are case-sensitive
+3. Check your Rainmeter skin:
+   - Make sure the `SkinConfigName` in your config matches your .ini filename
+   - Verify the measure and meter names match your config
