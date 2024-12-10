@@ -1,6 +1,6 @@
 # Getting Started with Rainmeter Webhooks Monitor
 
-## What is a Webhook? (The Simple Version)
+## 1. What is a Webhook? (The Simple Version)
 A webhook is just a way for one program to send information to another program using a URL. Think of it like this:
 
 When Program A wants to tell Program B something, it sends a message to a specific URL, like:
@@ -13,7 +13,7 @@ The parts before each equals `=` sign are called "parameters" - they're the actu
 
 In this case, Program A is sending a message that will be received by any program on the current computer that happens to be listening for http requests on port 9999. Assuming Program B supports receiving webhooks and is configured to listen on Port 9999, it will receive Program A's message.
 
-## Configure the program sending the webhooks
+## 2. Configure the program sending the webhooks
 
 Most programs that support webhooks will need these basic settings:
 - **URL**: `http://127.0.0.1:9999/rainmeter` (Or whatever port you configured. Using `127.0.0.1` assumes the program is running on the same computer)
@@ -30,7 +30,17 @@ You might find the webhook settings under different names like:
 - Notifications
 - External Services
 
-## Finding the Parameters You Need
+## 3. Running the tool for the first time
+
+The first time you run `RainmeterWebhookMonitor.exe`, it will create a file `appsettings.json` which is where you configure the webhook receiving settings.
+
+- You can just leave the `Port` and `URL_Path` as default for now. 
+- Under `RainmeterSettings` set the path to your `Rainmeter.exe file`. (There should be two slashes when using a backslash.)
+- Under the `Commands` section, you'll set up one or more groups of commands (More on this later)
+
+## 4. Finding the Parameters You Need
+
+We need to know what the sending-program is using as parameter names to be able to retrieve them in the messages.
 
 The easiest way to see what parameters a program is sending is to use the debug mode:
 
@@ -54,9 +64,41 @@ POST 127.0.0.1:9999/rainmeter?ct=6500&bri=1.000000&unitfade=1.000000&huect=4101
         huect: 4101
 ```
 
-Now you know the parameter names! In this example from F.lux, let's say `ct` (color temperature) is the value we want to show in Rainmeter. See the example below how to use it.
+Now you know the parameter names! In this example from F.lux, let's say `ct` (color temperature) is the value we want to show in Rainmeter.
 
-## Real Life Example (Using F.lux, a program that changes the color temperature of the screen at night)
+## 5. Setting Up The "Commands" Section
+
+Each command group in your `appsettings.json` tells the webhook monitor what to do when it receives a message. You can have multiple of these command groups (each between a set of curly braces `{ }`, each which might handle different parameters or send to different skins. The default config template shows two command groups for example.
+
+Here's a basic example of just one command:
+
+```json
+"Commands": [
+    {
+        "WebhookParameterToUseAsValue": "temperature",
+        "BangCommand": "SetOption",
+        "MeasureName": "TempMeasure",
+        "OptionName": "String",
+        "SkinConfigName": "WeatherSkin"
+    }
+]
+```
+
+The different settings in the command groups correspond to different parts of so-called "Bang" commands in Rainmeter (Which begin with a `!`). Basically it's a way to use command-line commands with Rainmeter to update skins. There are several types of bang commands (which you can read about here: https://docs.rainmeter.net/manual/bangs/ ), but for the most part this tool works with the `!SetOption` and `!SetVariable` commands, which are also described in that linked article.
+
+- `WebhookParameterToUseAsValue`: The name of the value you want to grab from the webhook (like "temperature" from "?temperature=75")
+- `SkinConfigName`: The name of your Rainmeter skin file (without the .ini)
+- `MeasureName`: The name of the measure in your skin that will receive the value
+- `BangCommand`: Usually "SetOption" (this tells Rainmeter to update a value)
+- `OptionName`: Usually "String" when updating a text value
+
+You can have multiple commands in the list if you want to grab different values from the same webhook message.
+
+**Tip:** Use debug mode to see what parameter names are available in the webhook message - these are what you'll use for `WebhookParameterToUseAsValue`.
+
+# Real Life Example
+
+### (Using F.lux, a program that changes the color temperature of the screen at night)
 
 1. **Configuring the app sending the message:**
    - Flux has a section in the options that looks like this where it lets you set outgoing webhook message locations. It isn't called "webhooks" here, but it's the same thing. So obviously it may look different depending on the program, if it has such a feature:
