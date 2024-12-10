@@ -5,13 +5,13 @@ A webhook is just a way for one program to send information to another program u
 
 When Program A wants to tell Program B something, it sends a message to a specific URL, like:
 ```
-http://127.0.0.1:9999/rainmeter?**temperature**=75&**humidity**=65
+http://127.0.0.1:9999/rainmeter?temperature=75&humidity=65
 ```
 
 `127.0.0.1` is a special IP address that points back into the current computer, and then the port is like a specific slot or lane to send the message to. 
-The bolded parts are called "parameters" - they're the actual information being sent (temperature is 75, humidity is 65).
+The parts before the equals sign are called "parameters" - they're the actual information being sent (temperature is 75, humidity is 65). The part to the right of an equals sign is that parameter's "value".
 
-So in this case, Program A is sending a message that will be received by any program on the current computer that happens to be listening for http requests on port 9999.
+In this case, Program A is sending a message that will be received by any program on the current computer that happens to be listening for http requests on port 9999. Assuming Program B supports receiving webhooks and is configured to listen on Port 9999, it will receive Program A's message.
 
 ## Finding the Parameters You Need
 
