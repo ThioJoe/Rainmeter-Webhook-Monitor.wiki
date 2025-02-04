@@ -38,7 +38,7 @@ An app's webhook settings may be called something different like:
 The first time you run `RainmeterWebhookMonitor.exe`, it will create a file `appsettings.json` which is where you configure the webhook receiving settings.
 
 - You can just leave the `Port` and `URL_Path` as default for now. 
-- Under `RainmeterSettings` set the path to your `Rainmeter.exe file`. (There should be two slashes when using a backslash.)
+- Under `RainmeterSettings` set the path to your `Rainmeter.exe` file. (There should be two slashes when using a backslash.)
 - Under the `Commands` section, you'll set up one or more groups of commands (More on this later)
 
 ## 3. Finding the Parameters You Need
