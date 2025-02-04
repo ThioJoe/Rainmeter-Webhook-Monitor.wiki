@@ -25,7 +25,7 @@ Most programs that support webhooks will need these basic settings:
 
 The default port for Rainmeter Webhook Monitor was arbitrarily chosen as 9999, but you can change this in `appsettings.json` if needed.
 
-You might find the webhook settings under different names like:
+An app's webhook settings may be called something different like:
 - Webhooks
 - Integrations
 - HTTP Post URL
