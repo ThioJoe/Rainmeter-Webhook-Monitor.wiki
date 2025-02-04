@@ -71,7 +71,7 @@ Now you know the parameter names! In this example from F.lux, let's say `ct` (co
 
 ## 4. Setting Up The "Commands" Section
 
-Each command group in your `appsettings.json` tells the webhook monitor what to do when it receives a message. You can have multiple of these command groups (each between a set of curly braces `{ }`, each which might handle different parameters or send to different skins. The default config template shows two command groups for example.
+Each command group in your `appsettings.json` tells the webhook monitor what to do when it receives a message. You can have multiple of these command groups (each group between a set of curly braces `{ }` ), each which might handle different parameters or send to different skins. The default config template shows two command groups for example.
 
 Here's a basic example of just one command:
 
