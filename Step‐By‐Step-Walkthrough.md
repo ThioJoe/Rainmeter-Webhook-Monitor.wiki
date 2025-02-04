@@ -43,7 +43,7 @@ The first time you run `RainmeterWebhookMonitor.exe`, it will create a file `app
 
 ## 3. Finding the Parameters You Need
 
-We need to know what the sending-program is using as parameter names to be able to retrieve them in the messages.
+We need to know what the sending-program is using as parameter names, to be able to retrieve them in the messages.
 
 The easiest way to see what parameters a program is sending is to use the debug mode:
 
