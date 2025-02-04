@@ -110,7 +110,7 @@ String=0000
 
 Continuing with the same example as the Commands step, the skin would be called `WeatherSkin` and let's assume for simplicity the ini is also `WeatherSkin.ini`. Then notice how these details correspond to the `Commands` settings in the above step.
 
-Then to actually use the info in a "display" part of the skin, you simpler refer to the 'Measure' like you normally would like this. Here the %1 means the first variable in the meter display, which in this case is the value of TempMeasure. Note that these lines alone might not show anything, you need to define the rest of the skin. See the next real life example section for that.
+Then to actually use the info in a "display" part of the skin, you simpler refer to the 'Measure' like you normally would like this. Here the %1 means the first variable in the meter display, which in this case is the value of TempMeasure. Note that these lines alone might not show anything, you need to define the rest of the skin. See the next "Real Life Example" section for a complete example of an entire skin ini file.
 ```
 [MeterDisplay]
 Meter=String
